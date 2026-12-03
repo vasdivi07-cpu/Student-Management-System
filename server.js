@@ -1,6 +1,7 @@
-
+require("dotenv").config();
 const express = require("express");
 const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 
 const app = express();
@@ -18,7 +19,8 @@ app.get("/", (req, res) => {
 
 // Student CRUD Routes
 app.use("/api/students", studentRoutes);
-
+// Authentication Routes
+app.use("/api/auth", authRoutes);
 // Start Server
 const PORT = 5000;
 
